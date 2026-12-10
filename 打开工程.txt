@@ -1,0 +1,52 @@
+THE ROAD WE DREW
+混合渲染版　·　工程手册
+
+先看成片
+
+The Road We Drew - 4K60.mp4 是正式 4K 版本。1080p60 版方便在性能较低的设备上观看。两者时长 135 秒，60 帧每秒，48 kHz 立体声。
+The Road We Drew - Hybrid.html 是可断网运行的代码动画。用启用硬件加速的 Chrome 或 Edge 打开，等待「播放短片」按钮可用。空格暂停或继续，R 重播，M 切换静音，左右键跳转五秒。声音决定实时播放进度，显卡繁忙时网页可能跳过部分显示帧。
+
+本次交付的范围
+
+前 72 秒沿用海岸版的原始 4K 画面。第 4320 至 4619 帧为 Blender Cycles 路径追踪港镇段，6 样本和 OptiX 降噪，开头 42 帧与末尾 36 帧分别作同时间点的叠化。第 4620 帧起采用 WebGL 2 在指定时间逐帧绘制，WebCodecs 独立编码。最终代海岸在正式影片中采用快速方案。网页从头到尾用代码绘制，港镇的光影与 MP4 有差别。
+快速渲染版本使用 Blender 中导出的翼面、绒羽、腿、脚蹼和海岸岩层等 300 个网格，保留原有脚踏和摄影机轨迹。独立纤维做了抽稀，细羽枝主要由颜色和凹凸材质表现。脚趾、趾间膜和关节分别建模。倒数第二代的喙保留琥珀色块面，最终代再显出磨损、血色和喉囊纹理。水面采用多方向波、镜面反射、泡沫与飞沫，未做整片海域的流体模拟。
+独立 Cycles 大图与加速版有可见差异。可在 Blender 中查阅同一时间点。PNG 纹理源自 ImageGen，原始资源及生成记录在 coast/assets 和 tide/materials。声音由脚本编写、合成与混音。
+
+编辑和重新制作
+
+完整解压，保留原目录结构。用 Blender 5.2 打开 tide/Passage.blend，按 F12 可渲染当前镜头。建议查看第 4548、5116、5610、6027、6142、6273、6488、7297 帧。Blender 场景从 01:12 开始，前段绘本、声音和标题由外部程序制作。使用设备为 RTX 4060 Laptop，场景脚本默认选择 OptiX。
+coast/time.js 管理摄影机运动与交接。coast/score.py、foley.py、theme.py 和 instruments.py 管理音乐与拟音。tide/plumage.py 和 contact.py 负责羽区、腿、脚蹼和踏板接触。shore.py、ocean.py、surf.py 与 light.py 负责离线环境。tide/fast/stage.js 绑定 Blender 几何与动画。tide/fast_build.mjs 读取 coast 的脚本并生成快速渲染版。请修改原脚本、stage.js 或构建脚本，其他 fast/*.js 会重新生成。
+已使用 Node.js 24、Python 3.12、Blender 5.2.3、Chrome 或 Edge、FFmpeg 与 ffprobe。依赖的锁定版本见工程根目录的 package-lock.json 与 coast/requirements.txt。首次安装依赖需要联网，成片和成品网页均可离线使用。推荐在新的解压副本内执行以下命令。
+
+npm ci
+python -m pip install -r coast/requirements.txt
+cd tide
+python -B build_release.py web
+
+生成的网页位于工程根目录的 export 文件夹。检查离线控制、重复定位和完整播放可执行下面的命令。
+
+python -B build_release.py review
+
+重建正式 4K 或 1080p 影片时选择对应命令。自动生成前段，将后段逐帧渲染，并接入 insert 内已制好的 5 秒港镇镜头。导出器拒绝覆盖已有母版。可用 --opening 加原版 Coast.mp4 的绝对路径，复用已渲染的前段。默认使用系统的 FFmpeg 和 ffprobe，也可以通过 CHROME 与 BLENDER 环境变量指定浏览器和 Blender 程序。
+
+python -B build_release.py print
+python -B build_release.py print --height 1080
+
+更改 Blender 模型后，可重新导出实时网格。若也要重新计算开头的 Cycles 片段，以下三条命令请在全新的工程副本中运行。第二条需要大量时间。
+
+python -B build_release.py meshes
+python -B build_release.py cycles
+python -B build_release.py print --new-insert
+
+重新渲染所有剧照，或单独以 1280 × 720、30 fps 渲染最终代的连续 Cycles 样片，可分别执行下列命令。样片脚本从第 6120 帧开始，每两帧做一次真实的路径追踪。TAKE_END_EPOCH 如有设置，会在指定时刻的完整帧边界停止。
+
+python -B build_release.py stills
+python -B build_release.py take
+
+如需调整音乐，先在新的工程副本里进入 coast 目录并运行 python -B score.py mix.wav，再构建网页和影片。此操作会重建 mix.m4a。
+备选的长时间离线方案位于 tide/rebuild.py。运行 python -B rebuild.py all 会为 01:12 之后的表演段重新计算完整 Cycles 序列，耗时可能达数小时。对应参数和工作流见「可选的全程路径追踪流程.txt」。本次快速交付并未跑完这一备选流程。
+
+核验记录
+
+checks/final2160.json 与 final1080.json 保存两部影片的音视频规格、全部 8,100 个显示时间戳的核对结果、完整音轨和 80 个审片时间点。checks/run.json 与 controls.json 记录网页离线播放与控制测试。原始长序列数据、字体授权和材质生成记录也已保留。
+

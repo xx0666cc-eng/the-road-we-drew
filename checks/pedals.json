@@ -1,0 +1,74 @@
+[
+  {
+    "g": 4,
+    "side": -1,
+    "corrected": false,
+    "frames": 202,
+    "samplePoints": 228573,
+    "clearanceMM": -15.987,
+    "lipMM": -18.987
+  },
+  {
+    "g": 4,
+    "side": -1,
+    "corrected": true,
+    "frames": 202,
+    "samplePoints": 227099,
+    "clearanceMM": 7.05,
+    "lipMM": 9.981
+  },
+  {
+    "g": 4,
+    "side": 1,
+    "corrected": false,
+    "frames": 202,
+    "samplePoints": 229550,
+    "clearanceMM": -16.618,
+    "lipMM": -19.618
+  },
+  {
+    "g": 4,
+    "side": 1,
+    "corrected": true,
+    "frames": 202,
+    "samplePoints": 228230,
+    "clearanceMM": 4.944,
+    "lipMM": 7.437
+  },
+  {
+    "g": 5,
+    "side": -1,
+    "corrected": false,
+    "frames": 214,
+    "samplePoints": 242300,
+    "clearanceMM": -15.987,
+    "lipMM": -18.987
+  },
+  {
+    "g": 5,
+    "side": -1,
+    "corrected": true,
+    "frames": 214,
+    "samplePoints": 240838,
+    "clearanceMM": 7.05,
+    "lipMM": 9.981
+  },
+  {
+    "g": 5,
+    "side": 1,
+    "corrected": false,
+    "frames": 214,
+    "samplePoints": 243082,
+    "clearanceMM": -16.618,
+    "lipMM": -19.618
+  },
+  {
+    "g": 5,
+    "side": 1,
+    "corrected": true,
+    "frames": 214,
+    "samplePoints": 241704,
+    "clearanceMM": 4.944,
+    "lipMM": 7.437
+  }
+]

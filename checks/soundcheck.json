@@ -1,0 +1,122 @@
+[
+  {
+    "cue": "return",
+    "seconds": 10.58,
+    "lagSamples": 0,
+    "correlation": 0.99999
+  },
+  {
+    "cue": "rack",
+    "seconds": 28.53,
+    "lagSamples": 0,
+    "correlation": 1.0
+  },
+  {
+    "cue": "petal",
+    "seconds": 35.86,
+    "lagSamples": 0,
+    "correlation": 0.99999
+  },
+  {
+    "cue": "branch",
+    "seconds": 46.61,
+    "lagSamples": 0,
+    "correlation": 0.99998
+  },
+  {
+    "cue": "pedal",
+    "seconds": 57.21,
+    "lagSamples": 0,
+    "correlation": 0.99999
+  },
+  {
+    "cue": "link",
+    "seconds": 57.76,
+    "lagSamples": 0,
+    "correlation": 0.99996
+  },
+  {
+    "cue": "bridge",
+    "seconds": 59.162,
+    "lagSamples": 0,
+    "correlation": 1.0
+  },
+  {
+    "cue": "latch",
+    "seconds": 59.473,
+    "lagSamples": 0,
+    "correlation": 0.99999
+  },
+  {
+    "cue": "mill",
+    "seconds": 67.493,
+    "lagSamples": 0,
+    "correlation": 0.99998
+  },
+  {
+    "cue": "boom",
+    "seconds": 71.54,
+    "lagSamples": 0,
+    "correlation": 1.0
+  },
+  {
+    "cue": "support",
+    "seconds": 75.687,
+    "lagSamples": 0,
+    "correlation": 0.99999
+  },
+  {
+    "cue": "front_splash",
+    "seconds": 83.464,
+    "lagSamples": 0,
+    "correlation": 0.99986
+  },
+  {
+    "cue": "rear_splash",
+    "seconds": 84.031,
+    "lagSamples": 0,
+    "correlation": 0.99995
+  },
+  {
+    "cue": "ring_lift",
+    "seconds": 91.545,
+    "lagSamples": 0,
+    "correlation": 0.99999
+  },
+  {
+    "cue": "front_hook",
+    "seconds": 94.642,
+    "lagSamples": 0,
+    "correlation": 0.99999
+  },
+  {
+    "cue": "swing",
+    "seconds": 95.197,
+    "lagSamples": 0,
+    "correlation": 1.0
+  },
+  {
+    "cue": "deck_down",
+    "seconds": 104.179,
+    "lagSamples": 0,
+    "correlation": 0.99998
+  },
+  {
+    "cue": "deck_return",
+    "seconds": 105.233,
+    "lagSamples": 0,
+    "correlation": 0.99998
+  },
+  {
+    "cue": "catch_up",
+    "seconds": 118.95,
+    "lagSamples": 0,
+    "correlation": 1.0
+  },
+  {
+    "cue": "tail",
+    "seconds": 131.13,
+    "lagSamples": 0,
+    "correlation": 1.0
+  }
+]

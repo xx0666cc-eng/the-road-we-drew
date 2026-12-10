@@ -1,0 +1,21 @@
+{
+  "name": "the-road-we-drew",
+  "version": "1.0.0",
+  "description": "THE ROAD WE DREW | 135-second mixed-media short",
+  "scripts": {
+    "test": "node review.mjs seek",
+    "build": "node build.mjs",
+    "render": "node direct.mjs",
+    "stills": "node stills.mjs",
+    "mux": "node mux.mjs"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "5.2.5",
+    "esbuild": "0.25.11",
+    "playwright-core": "1.56.1",
+    "three": "0.180.0",
+    "ws": "8.18.3"
+  }
+}

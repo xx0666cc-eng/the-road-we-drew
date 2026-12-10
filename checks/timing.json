@@ -1,0 +1,17 @@
+{
+  "frames": 8100,
+  "shots": 17,
+  "keyEvents": 38,
+  "readingPauseS": 1.32,
+  "bridgeLockS": 59.53,
+  "bridgeFrontWheelS": 60.483333333333334,
+  "pedalReleaseBeginsS": 61.2,
+  "groupFrames": 300,
+  "groupDuration": 5,
+  "centerRange": [
+    0.11426456342787839,
+    0.8322318155165802
+  ],
+  "groupRigEvaluations": 1800,
+  "maximumWheelDistanceError": 4.3423598050651435e-14
+}

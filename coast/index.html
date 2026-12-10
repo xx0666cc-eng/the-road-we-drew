@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>THE ROAD WE DREW</title>
+<style>
+@font-face{font-family:Book;src:url(data:font/woff2;base64,{{cjk}}) format('woff2');font-weight:100 900}
+@font-face{font-family:Book;src:url(data:font/woff2;base64,{{latin}}) format('woff2');font-weight:100 900;unicode-range:U+0-FF}
+*{box-sizing:border-box}body{margin:0;background:#101517;color:#f6eedb;min-height:100dvh;display:grid;place-content:center;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(100vw,calc((100dvh - 58px)*16/9))}section{position:relative;line-height:0}canvas{width:100%;height:auto;aspect-ratio:16/9;display:block}
+[hidden]{display:none!important}#cover{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-end;flex-direction:column;padding:6.1%;background:linear-gradient(90deg,#111c2cf0,#141f2975 42%,#05111a02 79%),linear-gradient(0deg,#0e1b26c4,transparent 60%)}h1{font:normal clamp(26px,6.7vw,130px)/.96 Georgia,serif;letter-spacing:-.059em;margin:0 0 3.6%;text-shadow:0 3px 44px #04102377}h1 i{color:#ffd693}
+button{background:none;color:inherit;border:0;padding:10px 12px;cursor:pointer;font:inherit;white-space:nowrap}button:hover{color:#ffc779}button:focus-visible,input:focus-visible{outline:2px solid #f4ae62}
+#go{font-size:clamp(12px,1.03vw,19px);background:#f6ead5;color:#202a32;border-radius:100px;padding:.98em 2.13em;font-weight:600;line-height:1.2}
+#go:before{content:'▶';margin-right:.83em;font-size:.75em}#go:hover{background:#ffd08a}
+nav{display:flex;align-items:center;height:56px;gap:clamp(0px,1vw,17px);padding:0 1.2%;font-size:14px}input{flex:1;min-width:50px;appearance:none;background:linear-gradient(to right,#fab871 var(--part,0%),#475156 var(--part,0%));height:4px;border-radius:4px;cursor:pointer}input::-webkit-slider-thumb{appearance:none;background:#ffe0a5;width:12px;height:12px;border-radius:50%}output{font-variant-numeric:tabular-nums;color:#c0c6c4;font-size:13px} @media(max-width:600px){nav,output{font-size:11px}button{padding:8px 6px}}
+</style>
+<main><section data-composition-id="road" data-width="3840" data-height="2160" data-duration="135" data-start="0"><canvas id="film" class="clip" data-start="0" data-duration="135" data-track-index="0" aria-label="六代鹈鹕沿着河岸骑行"></canvas><audio id="sound" class="clip" data-track-index="1" data-start="0" data-duration="135" preload="auto" {{music}}></audio>
+<div id="cover"><h1>THE ROAD<br><i>WE DREW</i></h1><button id="go" disabled>准备中</button></div></section>
+<nav id="controls" hidden><button id="play">播放</button><button id="restart">重播</button><input id="progress" type="range" min="0" max="135" value="0" step="0.001" aria-label="播放进度"><output id="tc"></output><button id="mute">静音</button></nav></main>
+<script>window.atlas={{maps}}</script><script>{{js}}</script></html>

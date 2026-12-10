@@ -1,0 +1,55 @@
+THE ROAD WE DREW
+备选长时渲染方案  /  本文参数仅用于另行渲染，实际交付范围见「打开工程.txt」
+
+打开场景
+
+完整解压。使用 Blender 5.2 打开 tide/Passage.blend，默认停在第 6142 帧。工程坐标、摄影机和脚踏板都已写入动画。时间轴以 60 帧为一秒，沿用成片的绝对帧号。按 F12 渲染当前帧。完整短片包含前面的绘本段、交叠、片尾合成和声音，这些在 Blender 场景之外完成。
+
+同一层的 coast、tide 两个文件夹需保持相对位置。tide/ink 内是三代纸绘角色在会合时使用的透明序列，含前后保护帧。tide/materials 和 coast/assets 保存了实用贴图和生成记录。场景打开后如电脑未配置 OptiX，可在 Cycles 渲染设备中选本机支持的设备或 CPU。无需启用自动执行脚本就能检查场景和相机动画。
+
+建议检查的帧
+
+4548    01:15.800   第四次交接
+5116    01:25.267   倒数第二代的暖金色喙
+5610    01:33.500   交灯，独立上下喙与提环
+6027    01:40.450   最终代眼睛、喉囊与颈侧绒羽
+6142    01:42.367   侧后光与收拢的翼面
+6273    01:44.550   脚蹼、曲柄和受力桥板
+6488    01:48.133   海岬、浪花、断续的金色反光
+7297    02:01.617   六代同框
+
+工程结构
+
+coast/time.js 保存角色运动、交接事件和摄影机参数。coast/desk.js、paper.js、film.js 和同目录场景文件负责开场及实时版本。天空、沿岸建筑、车架、灯和头部保留上一版的设计。coast/score.py、theme.py、foley.py 和 instruments.py 可重新合成原创声音，mix.m4a 为已混好的双声道声轨。
+
+tide/transfer.mjs 以 1/60 秒记录刚体和变形控制，cel.mjs 重建三位旧角色的手绘序列。main.py 与 plumage.py 生成 Blender 模型、关节、毛束和材质。contact.py 约束蹼膜高度。shore.py、ocean.py、surf.py 和 light.py 负责道路、近海涌浪、飞沫、地形与照明。organize.py 整理可编辑场景。render_pass.py 分批渲染，finish.py 完成开头交叠、双层尾声、细线与片名，build.mjs 和 player.js 制作单文件播放器。离线网页的绘本和前段三维由脚本实时绘制，海岸段使用内嵌的 1080p60 放映拷贝，片尾再交回实时字标。声音是统一时钟。
+
+建模与渲染说明
+
+最终代的体表采用连续截面、带细微起伏的羽区、表面羽纹和随气流变形的细丝束。显微羽枝由材质表达，部分绒羽和翼缘为几何体。趾跗、关节和趾间膜分别建模。角膜用有光泽的分层表面，喉囊保留上下颚运动和呼吸形变。倒数第二代仍有完整喙部轮廓和开合，但以简洁的琥珀色塑造明暗。海面使用 Blender Ocean 修改器、波纹法线、浅水泡沫场和局部几何飞沫。岩岸使用多尺度分形、层理、表面凹凸与生长在岩沿的草簇。远山按距离分层调色。近岸泡沫和碰撞飞沫属程序动画，未进行全海域流体仿真。骑行比例、姿势和前翼扶把配合奇幻叙事做了拟人化处理。
+
+可重建环境使用 Windows、Blender 5.2.3、RTX 4060 Laptop、OptiX、Node.js 24、Python 3.12、Edge 和 FFmpeg 9.1。全程路径追踪方案在每帧 3840 × 2160 下独立采样。海港、交灯、合骑与空景采用 6 样本，最终代独骑镜头采用 9 样本，OptiX 降噪。存盘场景默认提供更高的 36 样本自适应预设。后段 PNG 剧照使用相同时间点单独重渲，28 样本和 OpenImageDenoise。路径追踪采用有限次反弹，快速移动的辐条、草尖和高光可能仍有轻微闪动或降噪柔化。
+
+原始 PNG 出自 ImageGen。profile 为头部和上下喙提供表面颜色，wing 与 plume 用于羽纹，stone、wood、basalt 用于石材木材，cirrus 用于云层和反射，estuary 用于前段远岸。没有使用实拍视频。三维模型、镜头运动、原创音乐和音效均包含生成源码。生成记录与参考信息随相应素材保存。依赖许可见 licenses。
+
+从源码重新导出
+
+先在工程根目录安装依赖。预览 .blend 文件无需安装 Node 或 Python 依赖。重建需要在 PATH 中提供 ffmpeg、ffprobe，浏览器使用支持 WebGL 2、WebCodecs 和 AAC 的 Edge 或 Chrome。必要时将 CHROME 和 BLENDER 环境变量设为对应可执行程序的绝对路径。
+
+    npm ci
+    python -m pip install -r coast/requirements.txt
+    cd tide
+    python -B rebuild.py verify
+    python -B rebuild.py all
+
+all 会在上一级 export 目录生成影片、网页、剧照与校验记录。完整 Cycles 渲染可能运行数小时甚至更久，请预留约 30 GB 工作空间。已完成的逐帧渲染可继续使用，修改场景后请将旧 reel 文件夹更名保留，以免混入旧帧。需要更高采样可在 film 或 all 命令后加 --spp 24。重新导出请用新的 --output 目录。若已有上版海岸版完整影片，可在 all 或 print 后加 --intro-file 和该 MP4 的绝对路径，复用原有前段。
+
+可以分步运行 prepare、intro、film、print、web、stills、check。prepare 根据源码生成 cache 和纸绘序列。film 从同一组建模脚本创建场景，直接渲染帧序列。在界面手改 .blend 的内容不会自动反写到脚本里。希望保留手改时可用随附的 render_edit.py，从保存的 Blender 文件渲染。先运行 prepare 与 intro，再执行以下命令，随后使用 print、web、stills、check。请使用新拷贝，避免覆盖此前渲染。
+
+    blender -b Passage.blend --python-exit-code 1 -P render_edit.py -- 4320 7670
+    blender -b Passage.blend --python-exit-code 1 -P render_edit.py -- 7441 7746 clean
+
+从修改后的 .blend 另存无损剧照时请用 F12 和“图像 → 另存为”。脚本 stills 与 film 一样从建模源重建。要更新内附 .blend 时请先将原文件更名，执行 prepare 后运行 python -B rebuild.py scene。
+
+如需单独重新生成声音，在 coast 目录中运行 python -B score.py mix.wav。这会重新生成 mix.m4a，请先保留原混音。交付中的原混音已可直接使用。
+
